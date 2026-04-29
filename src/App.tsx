@@ -4,6 +4,7 @@ import { getChords } from './data/chords';
 import InstrumentTabs from './components/InstrumentTabs';
 import KeyTabs from './components/KeyTabs';
 import ChordCard from './components/ChordCard';
+import DrumMachine from './components/DrumMachine';
 
 export default function App() {
   const [instrument, setInstrument] = useState<InstrumentType>('acoustic');
@@ -21,12 +22,16 @@ export default function App() {
       </header>
 
       <div className="max-w-5xl mx-auto px-4 py-6">
-        <div className="mb-6 sticky top-[121px] z-10 bg-gray-50 py-2 -mx-4 px-4">
-          <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Key</p>
-          <KeyTabs value={key} onChange={setKey} />
-        </div>
+        {instrument !== 'drums' && (
+          <div className="mb-6 sticky top-[121px] z-10 bg-gray-50 py-2 -mx-4 px-4">
+            <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Key</p>
+            <KeyTabs value={key} onChange={setKey} />
+          </div>
+        )}
 
-        {chords.length > 0 ? (
+        {instrument === 'drums' ? (
+          <DrumMachine />
+        ) : chords.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {chords.map((chord) => (
               <ChordCard key={chord.label + chord.type} chord={chord} instrument={instrument} />

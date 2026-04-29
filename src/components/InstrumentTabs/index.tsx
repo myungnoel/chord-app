@@ -5,6 +5,7 @@ const TABS: { id: InstrumentType; label: string }[] = [
   { id: 'electric', label: '일렉' },
   { id: 'bass', label: '베이스' },
   { id: 'keyboard', label: '건반' },
+  { id: 'drums', label: '드럼' },
 ];
 
 interface InstrumentTabsProps {

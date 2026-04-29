@@ -1,4 +1,4 @@
-export type InstrumentType = 'acoustic' | 'electric' | 'bass' | 'keyboard';
+export type InstrumentType = 'acoustic' | 'electric' | 'bass' | 'keyboard' | 'drums';
 
 export type NoteKey =
   | 'C' | 'C#' | 'D' | 'D#' | 'E' | 'F'
